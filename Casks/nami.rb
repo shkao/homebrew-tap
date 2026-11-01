@@ -1,6 +1,6 @@
 cask "nami" do
-  version "1.1.2"
-  sha256 "3af1e5f88eda9c6c537470f6388bc111159e2846ef6ef189a34ecf49c16539bd"
+  version "1.1.3"
+  sha256 "948ce2aa3b33355cd9a80ad618c44892e7ed4b9b506a4465c77964a075420778"
 
   url "https://github.com/shkao/Nami/releases/download/v#{version}/Nami.zip"
   name "Nami"
