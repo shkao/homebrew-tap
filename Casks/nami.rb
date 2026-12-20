@@ -4,7 +4,7 @@ cask "nami" do
 
   url "https://github.com/shkao/Nami/releases/download/v#{version}/Nami.zip"
   name "Nami"
-  desc "Lightweight macOS menu bar app for streaming Japanese regional FM radio"
+  desc "Menu bar app for streaming Japanese community FM radio"
   homepage "https://github.com/shkao/Nami"
 
   depends_on macos: :sonoma
@@ -12,6 +12,9 @@ cask "nami" do
   app "Nami.app"
 
   zap trash: [
+    "~/Library/Caches/com.nami.app",
+    "~/Library/HTTPStorages/com.nami.app",
+    "~/Library/HTTPStorages/com.nami.app.binarycookies",
     "~/Library/Preferences/com.nami.app.plist",
   ]
 end
