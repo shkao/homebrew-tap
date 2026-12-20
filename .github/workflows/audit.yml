@@ -1,0 +1,16 @@
+name: Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  audit:
+    runs-on: macos-latest
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@main
+      - name: Style
+        run: brew style shkao/tap
+      - name: Audit
+        run: brew audit --tap shkao/tap --strict --online
