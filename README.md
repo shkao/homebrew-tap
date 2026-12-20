@@ -22,13 +22,13 @@ brew install --cask <cask-name>
 
 | Cask | Description | Version |
 |------|-------------|---------|
-| [nami](#nami) | Japanese regional FM radio streaming menu bar app | 1.1.3 |
+| [nami](#nami) | Japanese community FM radio streaming menu bar app | 1.1.3 |
 
 ---
 
 ## Nami
 
-A lightweight macOS menu bar app for streaming Japanese regional FM radio stations.
+A lightweight macOS menu bar app for streaming Japanese community FM radio stations from the Shonan coast.
 
 **Repository:** [shkao/Nami](https://github.com/shkao/Nami)
 
@@ -53,7 +53,7 @@ brew uninstall --cask nami
 
 ### Features
 
-- Stream 5 Japanese regional FM stations from the menu bar
+- Stream 5 Shonan-coast community FM stations from the menu bar
 - Real-time signal quality indicator
 - Auto-reconnect when a stream or the network drops
 - Sleep timer and launch at login
@@ -71,13 +71,17 @@ brew uninstall --cask nami
 
 ### App is blocked by macOS Gatekeeper
 
-For unsigned apps, macOS may block the first launch:
+Nami is unsigned, so macOS blocks the first launch. On macOS 15 and later, right-click > **Open** no longer bypasses this. Instead:
 
-1. Open **System Settings** → **Privacy & Security**
-2. Scroll down to find the blocked app message
-3. Click **Open Anyway**
+1. Try to open the app once, then dismiss the warning
+2. Open **System Settings** > **Privacy & Security**
+3. Scroll down to the blocked app message and click **Open Anyway**
 
-Or right-click the app and select **Open** from the context menu.
+If that button doesn't appear, remove the quarantine flag:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Nami.app
+```
 
 ### Cask installation fails
 
@@ -106,7 +110,7 @@ When a new version is released, update the cask formula:
 1. **Get the new SHA256 checksum:**
 
    ```bash
-   VERSION=1.1.1
+   VERSION=1.2.3  # the new release
    curl -sL "https://github.com/shkao/Nami/releases/download/v${VERSION}/Nami.zip" | shasum -a 256
    ```
 
@@ -114,8 +118,8 @@ When a new version is released, update the cask formula:
 
    ```ruby
    cask "nami" do
-     version "1.1.1"  # Update version
-     sha256 "new_sha256_here"  # Update checksum
+     version "1.2.3" # Update version
+     sha256 "new_sha256_here" # Update checksum
      # ... rest unchanged
    end
    ```
@@ -134,20 +138,23 @@ When a new version is released, update the cask formula:
 
 1. Create a new file in `Casks/<app-name>.rb`
 2. Follow the [Homebrew Cask formula cookbook](https://docs.brew.sh/Cask-Cookbook)
-3. Test locally: `brew install --cask ./Casks/<app-name>.rb`
+3. Test it as in [Testing Casks Locally](#testing-casks-locally)
 4. Add entry to the Available Casks table in this README
 
 ### Testing Casks Locally
 
 ```bash
-# Install from local file
-brew install --cask ./Casks/nami.rb
+# Homebrew 7 no longer loads casks from a file path, so copy your edit
+# into the tapped clone first
+cp Casks/nami.rb "$(brew --repo shkao/tap)/Casks/"
+brew install --cask shkao/tap/nami
 
 # Verify cask info
 brew info --cask shkao/tap/nami
 
-# Audit cask for issues
-brew audit --cask shkao/tap/nami
+# Lint and audit (CI runs the same checks)
+brew style shkao/tap/nami
+brew audit --cask --strict --online shkao/tap/nami
 ```
 
 ## License
